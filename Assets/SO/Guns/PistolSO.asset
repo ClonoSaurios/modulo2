@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19773d64cddde9d489b6ac1684529a61, type: 3}
+  m_Name: PistolSO
+  m_EditorClassIdentifier: Assembly-CSharp::GunSO
+  shotsSfx:
+  - {fileID: 8300000, guid: e1729fef8dc7869438af4d67833b546a, type: 3}
+  - {fileID: 8300000, guid: b1941ebbf56dfa44e90cc32d2df56802, type: 3}
+  ammo: 7
+  damage: 25
+  distance: 50
+  reloadTime: 3
+  firingType: 0
+  fireParticlePool: {fileID: 11400000, guid: ada3085bd59d4394aa8a148a3a912ab8, type: 2}
