@@ -102,7 +102,12 @@ public class SpeedStateManager : Modulo
     void AssignSpeed()
     {
         speedRef.WriteFloatValue(speed);
-        speedFloatEvent.RaiseEvent(speed);
+
+        if (speedFloatEvent != null)
+        {
+            speedFloatEvent.RaiseEvent(speed);
+
+        }
     }
 
     void CheckState()
