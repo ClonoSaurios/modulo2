@@ -403,6 +403,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 34836388}
+  - component: {fileID: 34836389}
   m_Layer: 6
   m_Name: BackSuspension
   m_TagString: Untagged
@@ -425,6 +426,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1900514491}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1773428102 &34836389
+ParentConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 34836387}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 0, y: 0.25, z: -1.016}
+  m_RotationAtRest: {x: 0, y: 0, z: 0}
+  m_TranslationOffsets:
+  - {x: -0.0000019073486, y: 0.25, z: -1.0160007}
+  m_RotationOffsets:
+  - {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 970449501}
+    weight: 1
 --- !u!1 &36353679
 GameObject:
   m_ObjectHideFlags: 0
@@ -1431,6 +1459,7 @@ GameObject:
   - component: {fileID: 116025196}
   - component: {fileID: 116025198}
   - component: {fileID: 116025197}
+  - component: {fileID: 116025199}
   m_Layer: 0
   m_Name: SmokeTrialFx
   m_TagString: Untagged
@@ -1537,6 +1566,33 @@ VisualEffect:
       m_Array: []
     m_Bool:
       m_Array: []
+--- !u!1773428102 &116025199
+ParentConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 116025195}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: -0.01403, y: 0.00182, z: -0.00343}
+  m_RotationAtRest: {x: 0, y: 90, z: 90}
+  m_TranslationOffsets:
+  - {x: 0, y: 0, z: 0}
+  m_RotationOffsets:
+  - {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 1070731872}
+    weight: 1
 --- !u!1 &134630790
 GameObject:
   m_ObjectHideFlags: 0
@@ -4476,6 +4532,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 490435947}
+  - component: {fileID: 490435948}
   m_Layer: 6
   m_Name: FrontSuspension
   m_TagString: Untagged
@@ -4498,6 +4555,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 299139806}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1773428102 &490435948
+ParentConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 490435946}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 0, y: 0.25, z: 1}
+  m_RotationAtRest: {x: 0, y: 0, z: 0}
+  m_TranslationOffsets:
+  - {x: -0.0000019073486, y: 0.25, z: 1}
+  m_RotationOffsets:
+  - {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 748113358}
+    weight: 1
 --- !u!1 &493599217
 GameObject:
   m_ObjectHideFlags: 0
@@ -5706,6 +5790,7 @@ GameObject:
   - component: {fileID: 668538693}
   - component: {fileID: 668538696}
   - component: {fileID: 668538697}
+  - component: {fileID: 668538698}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -5780,7 +5865,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 668538692}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -1.1368683e-12, w: 1}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -5845,6 +5930,33 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ObjectRole
   objectRoleSO: {fileID: 11400000, guid: 9e08f9abae2dfa04fbc017b4e77cb3c5, type: 2}
   functionList: []
+--- !u!1773428102 &668538698
+ParentConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 668538692}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 0, y: 0, z: 0}
+  m_RotationAtRest: {x: 0, y: 0, z: 0}
+  m_TranslationOffsets:
+  - {x: 0, y: 0, z: 0}
+  m_RotationOffsets:
+  - {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 723585014}
+    weight: 1
 --- !u!1 &670634711
 GameObject:
   m_ObjectHideFlags: 0
@@ -6703,7 +6815,6 @@ Transform:
   m_Children:
   - {fileID: 299139806}
   - {fileID: 1481349180}
-  - {fileID: 1795386946}
   - {fileID: 806376085}
   - {fileID: 696018843}
   - {fileID: 593207729}
@@ -13277,7 +13388,7 @@ GameObject:
   - component: {fileID: 1481349180}
   m_Layer: 6
   m_Name: BikeModel
-  m_TagString: Untagged
+  m_TagString: Model
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -13290,8 +13401,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1481349179}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: -0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -14013,7 +14124,7 @@ GameObject:
   - component: {fileID: 1555560108}
   m_Layer: 6
   m_Name: BikeModel
-  m_TagString: Untagged
+  m_TagString: Model
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -14506,7 +14617,7 @@ GameObject:
   - component: {fileID: 1568715812}
   m_Layer: 9
   m_Name: InteractiveColliders
-  m_TagString: Untagged
+  m_TagString: Model
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -16484,6 +16595,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1780156371}
+  - component: {fileID: 1780156372}
   m_Layer: 0
   m_Name: CamEffectsRig
   m_TagString: Untagged
@@ -16499,14 +16611,41 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1780156370}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: 1.1368683e-12, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: -0.00000333786}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 668538695}
   m_Father: {fileID: 723585014}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1773428102 &1780156372
+ParentConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1780156370}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 0, y: 0, z: 0}
+  m_RotationAtRest: {x: 0, y: 0, z: 0}
+  m_TranslationOffsets:
+  - {x: 0, y: 0, z: 0}
+  m_RotationOffsets:
+  - {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 1
+  m_Sources:
+  - sourceTransform: {fileID: 723585014}
+    weight: 1
 --- !u!1 &1787185209
 GameObject:
   m_ObjectHideFlags: 0
@@ -16583,37 +16722,6 @@ MonoBehaviour:
   CustomFixedUpdateEvent: {fileID: 11400000, guid: b959e925c789eb84a9103bba379a9e15, type: 2}
   customModulosToUpdate:
   - {fileID: 1787185211}
---- !u!1 &1795386945
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1795386946}
-  m_Layer: 6
-  m_Name: CamPos
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1795386946
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1795386945}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1.2, z: -4.24}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 748113358}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1801303788
 GameObject:
   m_ObjectHideFlags: 0
@@ -19167,6 +19275,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1982917845}
+  - component: {fileID: 1982917846}
   m_Layer: 6
   m_Name: FrontSuspension
   m_TagString: Untagged
@@ -19189,6 +19298,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1900514491}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1773428102 &1982917846
+ParentConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1982917844}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 0, y: 0.25, z: 1}
+  m_RotationAtRest: {x: 0, y: 0, z: 0}
+  m_TranslationOffsets:
+  - {x: -0.0000019073486, y: 0.25, z: 0.9999962}
+  m_RotationOffsets:
+  - {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 970449501}
+    weight: 1
 --- !u!1 &1994580201
 GameObject:
   m_ObjectHideFlags: 0
@@ -19376,6 +19512,7 @@ GameObject:
   - component: {fileID: 1998876006}
   - component: {fileID: 1998876008}
   - component: {fileID: 1998876007}
+  - component: {fileID: 1998876009}
   m_Layer: 0
   m_Name: SmokeTrialFx
   m_TagString: Untagged
@@ -19482,6 +19619,33 @@ VisualEffect:
       m_Array: []
     m_Bool:
       m_Array: []
+--- !u!1773428102 &1998876009
+ParentConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1998876005}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: -0.01403, y: 0.00182, z: -0.00343}
+  m_RotationAtRest: {x: 0, y: 90, z: 90}
+  m_TranslationOffsets:
+  - {x: 0, y: 0, z: 0}
+  m_RotationOffsets:
+  - {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 1998876006}
+    weight: 1
 --- !u!1 &2003690379
 GameObject:
   m_ObjectHideFlags: 0
@@ -20907,6 +21071,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2133213758}
+  - component: {fileID: 2133213759}
   m_Layer: 6
   m_Name: BackSuspension
   m_TagString: Untagged
@@ -20929,6 +21094,33 @@ Transform:
   m_Children: []
   m_Father: {fileID: 299139806}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1773428102 &2133213759
+ParentConstraint:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2133213757}
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Weight: 1
+  m_TranslationAtRest: {x: 0, y: 0.25, z: -1.016}
+  m_RotationAtRest: {x: 0, y: 0, z: 0}
+  m_TranslationOffsets:
+  - {x: -0.0000019073486, y: 0.25, z: -1.0159988}
+  m_RotationOffsets:
+  - {x: 0, y: 0, z: 0}
+  m_AffectTranslationX: 1
+  m_AffectTranslationY: 1
+  m_AffectTranslationZ: 1
+  m_AffectRotationX: 1
+  m_AffectRotationY: 1
+  m_AffectRotationZ: 1
+  m_Active: 1
+  m_IsLocked: 0
+  m_Sources:
+  - sourceTransform: {fileID: 748113358}
+    weight: 1
 --- !u!1 &2133627626
 GameObject:
   m_ObjectHideFlags: 0
