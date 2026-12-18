@@ -75,7 +75,11 @@ public class BoostManager : MonoBehaviour
     {
         float normalizedBoost = Mathf.Clamp01(boostTime / boostTimeLimit);
 
-        boostNormalizedEvent.RaiseEvent(normalizedBoost);
+        if (boostNormalizedEvent != null)
+        {
+            boostNormalizedEvent.RaiseEvent(normalizedBoost);
+
+        }
     }
 
 }

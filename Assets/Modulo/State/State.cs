@@ -54,7 +54,11 @@ namespace Modular.States
         {
             foreach (MonoBehaviour actualMono in StateMonoBehaviours)
             {
-                actualMono.enabled = setterValue;
+                if (actualMono!= null) //esto previene un nullReference que NO SÉ POR QUÉ SE PRODUCE PERO LO PREVIENE (si hay quilombo borrar este if que funciona igual)
+                {
+                    actualMono.enabled = setterValue;
+
+                }
             }
         }
 

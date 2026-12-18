@@ -29,8 +29,8 @@ public struct MotorBikeInput
     public bool boost;
 
 
-    public BikeInput pressedInput;
-    public BikeInput releasedInput;
+    //public BikeInput pressedInput;
+    //public BikeInput releasedInput;
 
 }
 
@@ -227,7 +227,7 @@ public class MotorBikeController : Modulo
 
     #endregion
 
-   
+
 
     public override void Execute()
     {
@@ -338,7 +338,7 @@ public class MotorBikeController : Modulo
             }
         }
 
-        
+
     }
 
     public void GetInputRelease(BikeInput currentInputRelease)
@@ -423,7 +423,7 @@ public class MotorBikeController : Modulo
 
         //FORMA MUY SUCIA DE MANEJAR EL INPUT, REHACERLO DESPUÉS
         //esto es comprobación porque se ejecuta en FixedUpdate, para que no entre mil veces en el mismo estado
-        
+
         /*
         if (motorBikeInput.drift)
         {
@@ -570,7 +570,7 @@ public class MotorBikeController : Modulo
         // Visual leaning
         float targetLean = -steer * leanAngle * speedFactor;
 
-        currentLean = Mathf.Lerp(currentLean,targetLean,leanSmoothness * Time.fixedDeltaTime);
+        currentLean = Mathf.Lerp(currentLean, targetLean, leanSmoothness * Time.fixedDeltaTime);
 
         bikeVisual.localRotation = Quaternion.Euler(0, 0, currentLean);
     }
@@ -613,7 +613,7 @@ public class MotorBikeController : Modulo
 
         Vector3 lateralVelocity = transform.right * Vector3.Dot(velocity, transform.right);
 
-        lateralVelocity = Vector3.MoveTowards( lateralVelocity, Vector3.zero, reducedLateralFriction * Time.fixedDeltaTime);
+        lateralVelocity = Vector3.MoveTowards(lateralVelocity, Vector3.zero, reducedLateralFriction * Time.fixedDeltaTime);
 
         rb.linearVelocity = velocity - (transform.right * Vector3.Dot(velocity, transform.right)) + lateralVelocity;
     }
@@ -656,7 +656,7 @@ public class MotorBikeController : Modulo
 
         float targetLean = -steer * leanAngle * speedFactor;
 
-        currentLean = Mathf.Lerp(currentLean,targetLean,leanSmoothness * Time.fixedDeltaTime);
+        currentLean = Mathf.Lerp(currentLean, targetLean, leanSmoothness * Time.fixedDeltaTime);
 
         bikeVisual.localRotation = Quaternion.Euler(0, 0, currentLean);
     }
@@ -675,7 +675,7 @@ public class MotorBikeController : Modulo
         float targetAngle = driftVisualMultiplier * GetDriftAngle();
 
         currentDriftVisualAngle = Mathf.Lerp(currentDriftVisualAngle, targetAngle, driftVisualSmoothness * Time.fixedDeltaTime);
-        bikeVisual.localRotation = Quaternion.Euler(bikeVisual.localEulerAngles.x,currentDriftVisualAngle,bikeVisual.localEulerAngles.z);
+        bikeVisual.localRotation = Quaternion.Euler(bikeVisual.localEulerAngles.x, currentDriftVisualAngle, bikeVisual.localEulerAngles.z);
     }
 
     #endregion
@@ -688,8 +688,8 @@ public class MotorBikeController : Modulo
 
         if (currentBoost > 0)
         {
-          AddForceFoward();
-          boostManager.StopRecharge();
+            AddForceFoward();
+            boostManager.StopRecharge();
         }
     }
 
@@ -767,6 +767,10 @@ public class MotorBikeController : Modulo
         return relativSpeed;
     }
 
+    public float GetSpeed()
+    {
+        return rb.linearVelocity.magnitude;
+    }
     public float GetAccelerationInput()
     {
         return motorBikeInput.accelerate;
