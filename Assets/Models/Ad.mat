@@ -64,6 +64,10 @@ Material:
         m_Texture: {fileID: 0}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
+    - _SampleTexture2D_22b7a9f3306d464ca7884fc21ba4dd2c_Texture_1_Texture2D:
+        m_Texture: {fileID: 2800000, guid: ede1fdb70317c2c458899cea6ddeb4a4, type: 3}
+        m_Scale: {x: 1, y: 1}
+        m_Offset: {x: 0, y: 0}
     - _SampleTexture2D_44ebcc78777f4bbfabdb2f9364b521dd_Texture_1_Texture2D:
         m_Texture: {fileID: 2800000, guid: a1a4108227a8a8b4f9067f80f37c33ec, type: 3}
         m_Scale: {x: 1, y: 1}
@@ -117,6 +121,7 @@ Material:
     - _QueueOffset: 0
     - _ReceiveShadows: 1
     - _SampleGI: 0
+    - _ShadowStep: 0.5
     - _Smoothness: 0
     - _SmoothnessTextureChannel: 0
     - _SpecularHighlights: 1
@@ -129,6 +134,7 @@ Material:
     m_Colors:
     - _BaseColor: {r: 0.9433962, g: 0.5774519, b: 0.4227483, a: 1}
     - _Color: {r: 0.94509804, g: 0.64308995, b: 0.4235294, a: 1}
+    - _ColorLight: {r: 0.8962264, g: 0.72645193, b: 0.4523407, a: 1}
     - _EmissionColor: {r: 8.474189, g: 1.277598, b: 0, a: 1}
     - _SpecColor: {r: 0.19999996, g: 0.19999996, b: 0.19999996, a: 1}
   m_BuildTextureStacks: []
