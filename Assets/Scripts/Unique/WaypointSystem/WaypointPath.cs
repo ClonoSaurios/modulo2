@@ -19,6 +19,12 @@ public class WaypointPath : MonoBehaviour
 
     List<MotorBikeWaypoint> waypointList;
 
+    [Header("Speed Calculation")]
+    [SerializeField] float maxSpeed = 40f;
+    [SerializeField] float maxLateralAcceleration = 12f;
+    [SerializeField] float maxBrakingAcceleration = 20f;
+    [SerializeField] float maxAcceleration = 25f;
+
     private void OnDrawGizmos()
     {
         int count = transform.childCount;
@@ -107,5 +113,145 @@ public class WaypointPath : MonoBehaviour
             currentWaypoint.nextWaypoint = nextWaypoint;
             currentIndex++;
         }
+    }
+
+    [ContextMenu("Calculate Target Speeds")]
+    public void CalculateTargetSpeeds()
+    {
+        int count = transform.childCount;
+
+        if (count < 2)
+            return;
+
+        List<MotorBikeWaypoint> waypoints = new();
+
+        // Collect waypoints
+        for (int i = 0; i < count; i++)
+        {
+            MotorBikeWaypoint waypoint = transform.GetChild(i).GetComponent<MotorBikeWaypoint>();
+
+            if (waypoint == null)
+            {
+                Debug.LogWarning("Missing MotorBikeWaypoint on " + transform.GetChild(i).name);
+                return;
+            }
+
+            waypoints.Add(waypoint);
+        }
+
+        float[] speeds = new float[count];
+
+        // STEP 1: Calculate cornering speed
+        for (int i = 0; i < count; i++)
+        {
+            if (!closedLoop && (i == 0 || i == count - 1))
+            {
+                speeds[i] = maxSpeed;
+                continue;
+            }
+
+            int previous = (i - 1 + count) % count;
+            int next = (i + 1) % count;
+
+            Vector3 a = waypoints[previous].transform.position;
+            Vector3 b = waypoints[i].transform.position;
+            Vector3 c = waypoints[next].transform.position;
+
+            float radius = CalculateRadius(a, b, c);
+
+            speeds[i] = Mathf.Min(maxSpeed, Mathf.Sqrt(maxLateralAcceleration * radius));
+        }
+
+        // STEP 2: Backward pass - braking constraints
+        // Repeat for closed loops to propagate braking limits.
+
+        //Foward pass
+
+        int iterations = closedLoop ? count : count;
+
+        for (int iteration = 0; iteration < iterations; iteration++)
+        {
+            // Backward: braking
+            for (int i = count - 2; i >= 0; i--)
+                ApplyBrakingConstraint(speeds, waypoints, i, i + 1);
+
+            if (closedLoop)
+                ApplyBrakingConstraint(speeds, waypoints, count - 1, 0);
+
+            // Forward: acceleration
+            for (int i = 0; i < count - 1; i++)
+                ApplyAccelerationConstraint(speeds, waypoints, i, i + 1);
+
+            if (closedLoop)
+                ApplyAccelerationConstraint(speeds, waypoints, count - 1, 0);
+        }
+
+        // STEP 4: Apply calculated speeds and connections
+
+        for (int i = 0; i < count; i++)
+        {
+            waypoints[i].targetSpeed = speeds[i];
+
+            waypoints[i].nextWaypoint = (i < count - 1)
+                ? waypoints[i + 1]
+                : (closedLoop ? waypoints[0] : null);
+        }
+
+        Debug.Log("Waypoint speeds calculated!");
+    }
+
+    float CalculateRadius(Vector3 a, Vector3 b, Vector3 c)
+    {
+        float ab = Vector3.Distance(a, b);
+        float bc = Vector3.Distance(b, c);
+        float ca = Vector3.Distance(c, a);
+
+        float crossMagnitude = Vector3.Cross(b - a, c - a).magnitude;
+
+        // Nearly straight line
+        if (crossMagnitude < 0.001f)
+            return float.PositiveInfinity;
+
+        return (ab * bc * ca) / (2f * crossMagnitude);
+    }
+
+    void ApplyBrakingConstraint(float[] speeds, List<MotorBikeWaypoint> waypoints, int current, int next)
+    {
+        float distance = Vector3.Distance(
+            waypoints[current].transform.position,
+            waypoints[next].transform.position
+        );
+
+        float allowedSpeed = Mathf.Sqrt(
+            speeds[next] * speeds[next] +
+            2f * maxBrakingAcceleration * distance
+        );
+
+        speeds[current] = Mathf.Min(
+            speeds[current],
+            allowedSpeed
+        );
+    }
+
+    void ApplyAccelerationConstraint(
+        float[] speeds,
+        List<MotorBikeWaypoint> waypoints,
+        int current,
+        int next)
+    {
+        float distance = Vector3.Distance(
+            waypoints[current].transform.position,
+            waypoints[next].transform.position
+        );
+
+        float allowedSpeed = Mathf.Sqrt(
+            speeds[current] * speeds[current] +
+            2f * maxAcceleration * distance
+        );
+
+        speeds[next] = Mathf.Min(
+            speeds[next],
+            allowedSpeed
+        );
     }
 }

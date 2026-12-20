@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ee2be1bbb64eb23418186a7e1f303c29, type: 3}
+  m_Name: BochaSO
+  m_EditorClassIdentifier: Assembly-CSharp::AiSO
+  aiName: Elbocha
+  agression: 0.2
+  hostility: 0
+  intelligence: 0.9
+  anxiety: 0.5
+  defensiveness: 0.75
+  unpredictability: 0.2
+  skillRacing: 0.7
+  skillTurning: 1
+  cursesVoices:
+  - content:
+      esp: "\xA1La concha de tu madre!"
+      eng: Motherfucker!
+    audioVoice: {fileID: 0}
+  - content:
+      esp: "\xA1Homof\xF3bico!"
+      eng: Homophobic!
+    audioVoice: {fileID: 0}
+  - content:
+      esp: "Uhhh mir\xE1 este personaje"
+      eng: Look at this asshole
+    audioVoice: {fileID: 0}
+  - content:
+      esp: "\xA1Dale, cag\xF3n!"
+      eng: Coward!
+    audioVoice: {fileID: 0}
+  deathVoices:
+  - content:
+      esp: No, no, nooooo
+      eng: No, no, nooooo
+    audioVoice: {fileID: 0}
+  - content:
+      esp: Siempre me pasa lo mismo.
+      eng: It's always the same.
+    audioVoice: {fileID: 0}
+  - content:
+      esp: AHHHHHHHHHHHHHHH.
+      eng: AHHHHHHHHHHHHHHH.
+    audioVoice: {fileID: 0}
+  - content:
+      esp: Re cualquiera!
+      eng: Bullshit.
+    audioVoice: {fileID: 0}
+  triumphVoices:
+  - content:
+      esp: "\xA1Vamo'! \xA1Tom\xE1!"
+      eng: Take that! Let's gooo.
+    audioVoice: {fileID: 0}
+  - content:
+      esp: "\xA1Tom\xE1, gil!"
+      eng: Take that, dork.
+    audioVoice: {fileID: 0}
+  - content:
+      esp: "\xA1Te re cabi\xF3!"
+      eng: Shove it up your ass.
+    audioVoice: {fileID: 0}
+  - content:
+      esp: "Sos muy boludo, \xBFno?"
+      eng: You're really stupid, ain't you?
+    audioVoice: {fileID: 0}
+  selfTriumphVoices:
+  - content:
+      esp: "Boocha, pap\xE1."
+      eng: It's bocha for you.
+    audioVoice: {fileID: 0}
+  - content:
+      esp: Naaaa, espectacular.
+      eng: Smoooth.
+    audioVoice: {fileID: 0}
+  - content:
+      esp: "Qu\xE9 bien que la hice."
+      eng: I did it right.
+    audioVoice: {fileID: 0}
+  - content:
+      esp: Elbochaaaa.
+      eng: Elbochaaaa.
+    audioVoice: {fileID: 0}
