@@ -8,6 +8,16 @@ using System.Collections.Generic;
 using UnityEditor;
 #endif
 
+[System.Serializable]
+public struct SpeedCalculationData
+{
+    [Header("Speed Calculation")]
+    public float maxSpeed;
+    public float maxLateralAcceleration;
+    public float maxBrakingAcceleration;
+    public float maxAcceleration;
+}
+
 public class WaypointPath : MonoBehaviour
 {
     [Header("Path Settings")]
@@ -19,11 +29,16 @@ public class WaypointPath : MonoBehaviour
 
     List<MotorBikeWaypoint> waypointList;
 
-    [Header("Speed Calculation")]
-    [SerializeField] float maxSpeed = 40f;
+    [SerializeField] SpeedCalculationData speedCalculationData;
+
+    /*[SerializeField] float maxSpeed = 45f;
     [SerializeField] float maxLateralAcceleration = 12f;
-    [SerializeField] float maxBrakingAcceleration = 20f;
+    [SerializeField] float maxBrakingAcceleration = 40;
     [SerializeField] float maxAcceleration = 25f;
+    */
+    [Header("Rubber Banding Speed Calculation")]
+    [SerializeField] RubberbandingStatesSO rubberBandingStatesSO;
+
 
     private void OnDrawGizmos()
     {
@@ -115,9 +130,58 @@ public class WaypointPath : MonoBehaviour
         }
     }
 
-    [ContextMenu("Calculate Target Speeds")]
-    public void CalculateTargetSpeeds()
+    SpeedCalculationData GetRubberedSpeedData(RubberBandingType type)
     {
+        float multiplier = rubberBandingStatesSO.GetMultiplier(type);
+
+        SpeedCalculationData rubberedSpeedData = speedCalculationData;
+
+
+        rubberedSpeedData.maxAcceleration *= multiplier;
+        rubberedSpeedData.maxBrakingAcceleration *= multiplier;
+        rubberedSpeedData.maxLateralAcceleration *= multiplier;
+        rubberedSpeedData.maxSpeed *= multiplier;
+
+        return rubberedSpeedData;
+
+    }
+
+    [ContextMenu("Calculate All Target Speeds")]
+
+    public void CalculateAllTargetSpeeds()
+    {
+        ResetAllSpeedValues();
+        CalculateTargetSpeeds(speedCalculationData, RubberBandingType.Normal);
+        CalculateRubberedTargetSpeed(RubberBandingType.VerySlow);
+        CalculateRubberedTargetSpeed(RubberBandingType.Slow);
+        CalculateRubberedTargetSpeed(RubberBandingType.Fast);
+        CalculateRubberedTargetSpeed(RubberBandingType.VeryFast);
+
+    }
+
+    void CalculateRubberedTargetSpeed(RubberBandingType rubberType)
+    {
+        CalculateTargetSpeeds(GetRubberedSpeedData(rubberType), rubberType);
+    }
+
+    void ResetAllSpeedValues()
+    {
+        foreach (Transform child in gameObject.transform)
+        {
+            MotorBikeWaypoint currentWaypoint = child.GetComponent<MotorBikeWaypoint>();
+
+            currentWaypoint.ResetRubberBandingDict();
+        }
+    }
+
+    public void CalculateTargetSpeeds(SpeedCalculationData currentSpeedData, RubberBandingType rubberType)
+    {
+        float maxSpeed = currentSpeedData.maxSpeed;
+        float maxAcceleration = currentSpeedData.maxAcceleration;
+        float maxBrakingAcceleration = currentSpeedData.maxBrakingAcceleration;
+        float maxLateralAcceleration = currentSpeedData.maxLateralAcceleration;
+
+
         int count = transform.childCount;
 
         if (count < 2)
@@ -173,28 +237,26 @@ public class WaypointPath : MonoBehaviour
         {
             // Backward: braking
             for (int i = count - 2; i >= 0; i--)
-                ApplyBrakingConstraint(speeds, waypoints, i, i + 1);
+                ApplyBrakingConstraint(speeds, waypoints, i, i + 1, currentSpeedData);
 
             if (closedLoop)
-                ApplyBrakingConstraint(speeds, waypoints, count - 1, 0);
+                ApplyBrakingConstraint(speeds, waypoints, count - 1, 0, currentSpeedData);
 
             // Forward: acceleration
             for (int i = 0; i < count - 1; i++)
-                ApplyAccelerationConstraint(speeds, waypoints, i, i + 1);
+                ApplyAccelerationConstraint(speeds, waypoints, i, i + 1, currentSpeedData);
 
             if (closedLoop)
-                ApplyAccelerationConstraint(speeds, waypoints, count - 1, 0);
+                ApplyAccelerationConstraint(speeds, waypoints, count - 1, 0, currentSpeedData);
         }
 
         // STEP 4: Apply calculated speeds and connections
 
         for (int i = 0; i < count; i++)
         {
-            waypoints[i].targetSpeed = speeds[i];
+            waypoints[i].AddRubberSpeed(speeds[i], rubberType);
 
-            waypoints[i].nextWaypoint = (i < count - 1)
-                ? waypoints[i + 1]
-                : (closedLoop ? waypoints[0] : null);
+            waypoints[i].nextWaypoint = (i < count - 1) ? waypoints[i + 1] : (closedLoop ? waypoints[0] : null);
         }
 
         Debug.Log("Waypoint speeds calculated!");
@@ -215,8 +277,10 @@ public class WaypointPath : MonoBehaviour
         return (ab * bc * ca) / (2f * crossMagnitude);
     }
 
-    void ApplyBrakingConstraint(float[] speeds, List<MotorBikeWaypoint> waypoints, int current, int next)
+    void ApplyBrakingConstraint(float[] speeds, List<MotorBikeWaypoint> waypoints, int current, int next, SpeedCalculationData speedCalcData)
     {
+
+
         float distance = Vector3.Distance(
             waypoints[current].transform.position,
             waypoints[next].transform.position
@@ -224,7 +288,7 @@ public class WaypointPath : MonoBehaviour
 
         float allowedSpeed = Mathf.Sqrt(
             speeds[next] * speeds[next] +
-            2f * maxBrakingAcceleration * distance
+            2f * speedCalcData.maxBrakingAcceleration * distance
         );
 
         speeds[current] = Mathf.Min(
@@ -237,7 +301,8 @@ public class WaypointPath : MonoBehaviour
         float[] speeds,
         List<MotorBikeWaypoint> waypoints,
         int current,
-        int next)
+        int next,
+        SpeedCalculationData speedCalcData)
     {
         float distance = Vector3.Distance(
             waypoints[current].transform.position,
@@ -246,7 +311,7 @@ public class WaypointPath : MonoBehaviour
 
         float allowedSpeed = Mathf.Sqrt(
             speeds[current] * speeds[current] +
-            2f * maxAcceleration * distance
+            2f * speedCalcData.maxAcceleration * distance
         );
 
         speeds[next] = Mathf.Min(

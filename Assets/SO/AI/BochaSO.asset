@@ -19,7 +19,7 @@ MonoBehaviour:
   anxiety: 0.5
   defensiveness: 0.75
   unpredictability: 0.2
-  skillRacing: 0.7
+  skillRacing: 1
   skillTurning: 1
   cursesVoices:
   - content:

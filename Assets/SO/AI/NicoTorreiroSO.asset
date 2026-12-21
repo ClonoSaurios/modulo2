@@ -20,7 +20,7 @@ MonoBehaviour:
   defensiveness: 0.75
   unpredictability: 0.2
   skillRacing: 1
-  skillTurning: 0.7
+  skillTurning: 1
   cursesVoices:
   - content:
       esp: "\xA1La concha de tu madre!"

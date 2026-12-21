@@ -17,6 +17,8 @@ public class MotorbikeNavigation : Modulo
     [SerializeField] float waypointReachDistance = 5;
     [SerializeField] MotorBikeWaypoint currentWaypoint;
 
+    MotorBikeWaypoint previousWaypoint;
+
     public override void Execute()
     {
         base.Execute();
@@ -39,7 +41,12 @@ public class MotorbikeNavigation : Modulo
         {
             if (currentWaypoint.nextWaypoint != null)
             {
+                //establecemos como previous waypoint
+                currentNavData.value.previousWaypoint = currentWaypoint;
+
                 currentWaypoint = currentWaypoint.nextWaypoint;
+
+                currentNavData.value.nextWaypoint = currentWaypoint;
             }
         }
     }

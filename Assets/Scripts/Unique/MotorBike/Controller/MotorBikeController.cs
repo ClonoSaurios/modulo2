@@ -4,12 +4,25 @@ using System.Collections.Generic;
 using System.Threading.Tasks;
 using UnityEngine;
 
-
 public enum BikeInput
 {
     Drift,
     Boost,
     Normal
+}
+
+[System.Serializable]
+public struct MotorbikeStat
+{
+    [Header("Speed Stats")]
+    public float acceleration;
+    public float maxSpeed;
+    public float braking;
+    public float drag;
+
+    [Header("Steering Stats")]
+    public float steeringSpeed;
+    public float reducedLateralFriction;
 }
 
 [System.Serializable]
@@ -104,17 +117,12 @@ public class MotorBikeController : Modulo
     [SerializeField] private Rigidbody rb;
     [SerializeField] private Transform bikeVisual;
 
-    [Header("Speed")]
-    [SerializeField] private float acceleration = 25f;
-    [SerializeField] private float maxSpeed = 45f;
-    [SerializeField] private float braking = 40f;
-    [SerializeField] private float drag = 3f;
+    [Header("Motorbike Stats")]
+    public MotorbikeStat motorbikeStats;
 
     [Header("Steering")]
-    [SerializeField] private float steeringSpeed = 100f;
     [SerializeField] private float leanAngle = 40f;
     [SerializeField] private float leanSmoothness = 6f;
-    [SerializeField] private float reducedLateralFriction = 8;
 
     [Header("Drift")]
     [SerializeField] float driftGrip = 2f;
@@ -143,7 +151,6 @@ public class MotorBikeController : Modulo
     [SerializeField] ModuloEvent onGroundHitEvent;
 
     float currentMaxHeight = 0;
-
 
     [Header("Crash Settings")]
     [SerializeField] float crashSlowdown = 0.7f;
@@ -538,7 +545,7 @@ public class MotorBikeController : Modulo
         if (accelerate > 0)
         {
             rb.AddForce(
-                transform.forward * accelerate * acceleration,
+                transform.forward * accelerate * motorbikeStats.acceleration,
                 ForceMode.Acceleration
             );
         }
@@ -552,7 +559,7 @@ public class MotorBikeController : Modulo
             rb.linearVelocity = Vector3.MoveTowards(
                 velocity,
                 Vector3.zero,
-                braking * Time.fixedDeltaTime
+                motorbikeStats.braking * Time.fixedDeltaTime
             );
         }
     }
@@ -563,7 +570,7 @@ public class MotorBikeController : Modulo
         speed = rb.linearVelocity.magnitude;
         float speedFactor = Mathf.Clamp01(speed / 8f);
 
-        float turnAmount = steer * steeringSpeed * speedFactor * Time.fixedDeltaTime;
+        float turnAmount = steer * motorbikeStats.steeringSpeed * speedFactor * Time.fixedDeltaTime;
 
         rb.MoveRotation(rb.rotation * Quaternion.Euler(0, turnAmount, 0));
 
@@ -584,10 +591,10 @@ public class MotorBikeController : Modulo
         // Speed limit
         Vector3 horizontalVelocity = new Vector3(rb.linearVelocity.x, 0, rb.linearVelocity.z);
 
-        if (horizontalVelocity.magnitude > maxSpeed)
+        if (horizontalVelocity.magnitude > motorbikeStats.maxSpeed)
         {
             horizontalVelocity =
-                horizontalVelocity.normalized * maxSpeed;
+                horizontalVelocity.normalized * motorbikeStats.maxSpeed;
 
             rb.linearVelocity = new Vector3(
                 horizontalVelocity.x,
@@ -600,7 +607,7 @@ public class MotorBikeController : Modulo
         if (acceleration <= 0 && brake <= 0)
         {
             rb.AddForce(
-                -horizontalVelocity.normalized * drag,
+                -horizontalVelocity.normalized * motorbikeStats.drag,
                 ForceMode.Acceleration
             );
         }
@@ -613,7 +620,7 @@ public class MotorBikeController : Modulo
 
         Vector3 lateralVelocity = transform.right * Vector3.Dot(velocity, transform.right);
 
-        lateralVelocity = Vector3.MoveTowards(lateralVelocity, Vector3.zero, reducedLateralFriction * Time.fixedDeltaTime);
+        lateralVelocity = Vector3.MoveTowards(lateralVelocity, Vector3.zero, motorbikeStats.reducedLateralFriction * Time.fixedDeltaTime);
 
         rb.linearVelocity = velocity - (transform.right * Vector3.Dot(velocity, transform.right)) + lateralVelocity;
     }
@@ -647,7 +654,7 @@ public class MotorBikeController : Modulo
 
         float turnAmount =
             steer *
-            steeringSpeed *
+            motorbikeStats.steeringSpeed *
             speedFactor *
             driftSteeringMultiplier *
             Time.fixedDeltaTime;
@@ -762,7 +769,7 @@ public class MotorBikeController : Modulo
     #region SharedVariables
     public float GetRelativeSpeed()
     {
-        float relativSpeed = Mathf.Clamp01(speed / maxSpeed);
+        float relativSpeed = Mathf.Clamp01(speed / motorbikeStats.maxSpeed);
 
         return relativSpeed;
     }
@@ -785,6 +792,10 @@ public class MotorBikeController : Modulo
 
         return Vector3.SignedAngle(transform.forward, velocity.normalized, Vector3.up);
     }
+
+    #endregion
+
+    #region SharedMotorbikeStats
 
     #endregion
 
