@@ -9,6 +9,7 @@ public class MotorBikeWaypoint : MonoBehaviour
     public float targetSpeed;
 
 
+    [SerializeField]
     Dictionary<RubberBandingType, float> rubberSpeedDict = new Dictionary<RubberBandingType, float>();
 
     [Header("Rubber Banding Speeds")]
