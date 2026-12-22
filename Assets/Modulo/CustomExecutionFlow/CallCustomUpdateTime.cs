@@ -7,13 +7,10 @@ public class CallCustomUpdateTime : MonoBehaviour
 
     [SerializeField] CustomUpdateCustomTimeSO customUpdateCustomTimeSO;
 
-    private void Awake()
-    {
-        customUpdateRate = customUpdateCustomTimeSO.GetUpdateRate();
-    }
 
     private void Start()
     {
+        customUpdateRate = customUpdateCustomTimeSO.GetUpdateRate();
         StartCoroutine(UpdateCustomRate());
     }
 

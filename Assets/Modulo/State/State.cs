@@ -4,7 +4,7 @@ namespace Modular.States
     using System.Collections.Generic;
 
     [System.Serializable]
-    [SerializeField]
+    //[SerializeField]
     public class State : MonoBehaviour
     {
         [SerializeField]

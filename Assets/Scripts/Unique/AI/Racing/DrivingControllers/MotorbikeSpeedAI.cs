@@ -10,10 +10,6 @@ public class MotorbikeSpeedAI : Modulo
     [SerializeField] MotorBikeController motorBike;
     [SerializeField] MotorBikeAiInput motorBikeAiInput;
 
-    float idealTime = 100;
-
-    float speedDifferenceSkill = 0;
-
     public override void Execute()
     {
         base.Execute();

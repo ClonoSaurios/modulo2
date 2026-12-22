@@ -82,4 +82,9 @@ public class BoostManager : MonoBehaviour
         }
     }
 
+    public float GetNormalizedBoost()
+    {
+        return boostTime / boostTimeLimit;
+    }
+
 }

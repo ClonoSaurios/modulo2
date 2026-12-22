@@ -16,8 +16,8 @@ MonoBehaviour:
   agression: 0.2
   hostility: 0
   intelligence: 0.9
-  anxiety: 0.5
-  defensiveness: 0.75
+  anxiety: 0.6
+  defensiveness: 0.5
   unpredictability: 0.2
   skillRacing: 1
   skillTurning: 1

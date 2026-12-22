@@ -30,7 +30,7 @@ public class CentralizedUpdateCustomTimeListener : MonoBehaviour
         }
     }
 
-    private void Start()
+    private void Awake()
     {
         InitCustomUpdateListener();
         //HOLA

@@ -21,13 +21,10 @@ class Comparisson
         {
             case CompType.GreatherThan:
                 return GreatherThan(x, y);
-                break;
             case CompType.LessThan:
                 return GreatherThan(y, x);
-                break;
             case CompType.Equal:
                 return Equal(x, y);
-                break;
         }
         return false;
     }
